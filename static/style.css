@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #fff0f6, #ffe4ec);
+    min-height: 100vh;
+    padding: 40px;
+    color: #374151;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.background-decoration {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: rgba(236, 72, 153, 0.08);
+    border-radius: 50%;
+    top: -150px;
+    right: -150px;
+    z-index: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    color: #be185d;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #6b7280;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 35px;
+    margin-bottom: 35px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    backdrop-filter: blur(10px);
+}
+
+h2 {
+    color: #db2777;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+form {
+    display: grid;
+    gap: 18px;
+}
+
+input {
+    padding: 16px;
+    border: 1px solid #f9a8d4;
+    border-radius: 14px;
+    font-size: 16px;
+    background: #fffafd;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ec4899;
+}
+
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+}
+
+form button {
+    background: linear-gradient(to right, #ec4899, #db2777);
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.livros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.livro-card {
+    background: #fff8fb;
+    border: 1px solid #fbcfe8;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+}
+
+.book-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.livro-card h3 {
+    color: #9d174d;
+    margin-bottom: 14px;
+    font-size: 22px;
+}
+
+.livro-card p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.status {
+    font-weight: bold;
+    color: #be185d;
+}
+
+.buttons-area {
+    margin-top: 18px;
+    display: grid;
+    gap: 12px;
+}
+
+.reservar-btn {
+    width: 100%;
+    background: #f472b6;
+    color: white;
+}
+
+.cancelar-btn {
+    width: 100%;
+    background: #db2777;
+    color: white;
+}
+
+.remover-btn {
+    width: 100%;
+    background: #881337;
+    color: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #6b7280;
+}

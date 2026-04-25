@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livraria Elegance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="background-decoration"></div>
+
+    <div class="container">
+
+        <header class="hero">
+            <h1>📚 Livraria</h1>
+            <p>
+                Verifique a disponibilidade dos seus livros desejados e os reserve na sua lista de desejos ✨
+            </p>
+        </header>
+
+        <section class="card cadastro-card">
+            <h2>Pesquisar</h2>
+
+            <form action="/adicionar" method="post">
+                <input
+                    type="text"
+                    name="titulo"
+                    placeholder="Nome do livro"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="autor"
+                    placeholder="Nome do autor"
+                    required
+                >
+
+                <button type="submit">
+                    Adicionar Livro
+                </button>
+            </form>
+        </section>
+
+        <section class="card livros-section">
+            <h2>Lista de Livros</h2>
+
+            {% if livros %}
+                <div class="livros-grid">
+
+                    {% for livro in livros %}
+                    <div class="livro-card">
+
+                        <div class="book-icon">📖</div>
+
+                        <h3>{{ livro.titulo }}</h3>
+
+                        <p><strong>Autor:</strong> {{ livro.autor }}</p>
+                        <p>
+                            <strong>Status:</strong>
+                            <span class="status">
+                                {{ livro.disponibilidade }}
+                            </span>
+                        </p>
+
+                        <div class="buttons-area">
+
+                            {% if livro.reservado %}
+                                <a href="/cancelar/{{ loop.index0 }}">
+                                    <button class="cancelar-btn">
+                                        Cancelar Reserva
+                                    </button>
+                                </a>
+                            {% else %}
+                                <a href="/reservar/{{ loop.index0 }}">
+                                    <button class="reservar-btn">
+                                        Reservar Livro
+                                    </button>
+                                </a>
+                            {% endif %}
+
+                            <a href="/remover/{{ loop.index0 }}">
+                                <button class="remover-btn">
+                                    Remover Livro
+                                </button>
+                            </a>
+
+                        </div>
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+                <div class="empty-state">
+                    <p>Nenhum livro cadastrado ainda ✨</p>
+                </div>
+            {% endif %}
+        </section>
+
+    </div>
+
+</body>
+</html>
